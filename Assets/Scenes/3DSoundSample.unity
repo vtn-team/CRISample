@@ -527,10 +527,12 @@ MonoBehaviour:
   isLeftChannel: 0
   bandCount: 256
   updateSpeed: 90
+  maxBarHeight: 0.95
+  minBarHeight: 0.05
   spectrumMaterial: {fileID: 2100000, guid: 61d2d98e16060574591477907f3e4a17, type: 2}
   colorGradient:
     serializedVersion: 2
-    key0: {r: 1, g: 0, b: 0.7395067, a: 1}
+    key0: {r: 0, g: 0.22913216, b: 0.7584905, a: 1}
     key1: {r: 1, g: 0.020000003, b: 0.7447166, a: 1}
     key2: {r: 1, g: 1, b: 1, a: 1}
     key3: {r: 0, g: 0, b: 0, a: 0}
@@ -539,7 +541,7 @@ MonoBehaviour:
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 30300
+    ctime1: 47879
     ctime2: 65535
     ctime3: 0
     ctime4: 0
@@ -641,13 +643,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 843035680}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.9565595, z: 0, w: 0.2915371}
-  m_LocalPosition: {x: -19.91, y: 3.7, z: 0}
+  m_LocalRotation: {x: -0.9565595, y: -0, z: 0.2915371, w: 0}
+  m_LocalPosition: {x: 1.33, y: 3.28, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -146.1, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -146.1, z: 180}
 --- !u!1 &1123035753
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,8 +797,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1425.5, y: 1182.5}
+  m_AnchoredPosition: {x: -584.75, y: 0}
+  m_SizeDelta: {x: 256, y: 256}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1352707276
 MonoBehaviour:
@@ -869,7 +871,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1027,10 +1029,10 @@ MonoBehaviour:
   atomSource: {fileID: 541906669}
   spectrumBands: 256
   updateInterval: 0.016
-  sensitivity: 100
+  sensitivity: 5
   smoothingSpeed: 10
   minFrequency: 20
-  maxFrequency: 20000
+  maxFrequency: 200
   frequencyCurve:
     serializedVersion: 2
     m_Curve:
@@ -1038,16 +1040,25 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: 1
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
+      time: 0.42241475
+      value: 0.39876345
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
       time: 1
       value: 1
       inSlope: 1
-      outSlope: 0
+      outSlope: 1
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -1210,8 +1221,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1425.5, y: 1182.5}
+  m_AnchoredPosition: {x: 584.74994, y: 0}
+  m_SizeDelta: {x: 256, y: 256}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1819346719
 MonoBehaviour:
@@ -1282,7 +1293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 61d2d98e16060574591477907f3e4a17, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1414,6 +1425,8 @@ MonoBehaviour:
   isLeftChannel: 1
   bandCount: 256
   updateSpeed: 90
+  maxBarHeight: 0.95
+  minBarHeight: 0.05
   spectrumMaterial: {fileID: 2100000, guid: 61d2d98e16060574591477907f3e4a17, type: 2}
   colorGradient:
     serializedVersion: 2
@@ -1528,13 +1541,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2021020897}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.9565595, z: 0, w: 0.2915371}
-  m_LocalPosition: {x: 6.57, y: 3.7, z: 0}
+  m_LocalRotation: {x: -0.93852013, y: 0, z: -0.34522444, w: -0}
+  m_LocalPosition: {x: -1.47, y: 3.19, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -146.1, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -220.391, z: 180}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

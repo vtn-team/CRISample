@@ -11,6 +11,8 @@ public class AudioSpectrumVisualizer : MonoBehaviour
     [SerializeField] private bool isLeftChannel = true; // 左右どちらのチャンネルか
     [SerializeField] private int bandCount = 32; // 表示するバンド数
     [SerializeField] private float updateSpeed = 30f; // 更新速度
+    [SerializeField] private float maxBarHeight = 0.95f; // バーの最大高さ（はみ出し防止）
+    [SerializeField] private float minBarHeight = 0.05f; // バーの最小高さ
     
     [Header("Material Settings")]
     [SerializeField] private Material spectrumMaterial;
@@ -140,13 +142,16 @@ public class AudioSpectrumVisualizer : MonoBehaviour
         // 低周波数帯域の強調
         float frequencyMultiplier = 1f + (1f - (float)bandIndex / bandCount) * 0.5f;
         value *= frequencyMultiplier;
-        
+
         // スムージング
         float smoothing = Time.deltaTime * updateSpeed;
         value = Mathf.Lerp(value, value, smoothing);
-        
-        // クランプ
-        return Mathf.Clamp01(value);
+
+        // 高さ制限（テクスチャはみ出し防止）
+        value = Mathf.Clamp01(value);
+        value = Mathf.Lerp(minBarHeight, maxBarHeight, value);
+
+        return value;
     }
     
     void UpdateSpectrumTexture()
