@@ -6,7 +6,6 @@ public class CriSoundExecuter : MonoBehaviour
     private void Start()
     {
         CRIAudioManager.Initialize(); //初期化
-        CRIAudioManager.BGM.Play("BGM", "BGM"); //NOTE: 準備待ちがあるため遅延して再生されるが、指定する分には問題ない
     }
 
     private void Update()

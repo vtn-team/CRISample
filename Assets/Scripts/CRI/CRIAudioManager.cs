@@ -149,6 +149,12 @@ public class CRIAudioManager
 
         public bool IsPlaying => _atomExPlayer.GetStatus() == CriAtomExPlayer.Status.Playing;
 
+        public void SetAnalyzer(CriAtomExOutputAnalyzer analyzer)
+        {
+            analyzer.DetachExPlayer();
+            analyzer.AttachExPlayer(_atomExPlayer);
+        }
+
 
         public SoundPlayer(SoundType type)
         {
